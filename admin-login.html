@@ -1,0 +1,349 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login | Restaurant Queue</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: 'Kanit', sans-serif;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background:
+        radial-gradient(circle at 15% 20%, #315b79 0, transparent 35%),
+        radial-gradient(circle at 85% 80%, #7251a5 0, transparent 35%),
+        linear-gradient(135deg, #101d2c, #172b40, #20213b);
+}
+
+.login-box {
+    width: 430px;
+    max-width: 100%;
+    padding: 40px 35px;
+    background: rgba(255,255,255,0.97);
+    border-radius: 24px;
+    box-shadow: 0 25px 70px rgba(0,0,0,0.3);
+    animation: appear .5s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.logo {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #1d7894, #514b9b);
+    color: white;
+    font-size: 38px;
+}
+
+h1 {
+    text-align: center;
+    margin: 0;
+    color: #20364b;
+    font-size: 30px;
+    font-weight: 600;
+}
+
+.subtitle {
+    text-align: center;
+    color: #82909c;
+    margin: 5px 0 30px;
+    font-size: 14px;
+}
+
+label {
+    display: block;
+    margin: 17px 0 7px;
+    color: #30465b;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+input {
+    width: 100%;
+    height: 52px;
+    padding: 0 16px;
+    border: 1px solid #dce3e9;
+    border-radius: 12px;
+    background: #f7f9fb;
+    font-size: 16px;
+    outline: none;
+    transition: .2s;
+}
+
+input:focus {
+    border-color: #287e9b;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(40,126,155,.12);
+}
+
+button {
+    width: 100%;
+    height: 54px;
+    margin-top: 28px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(110deg, #176d8c, #514b9b);
+    color: white;
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+button:disabled {
+    opacity: .65;
+    cursor: wait;
+    transform: none;
+}
+
+#error {
+    display: none;
+    margin-top: 18px;
+    padding: 12px;
+    border-radius: 10px;
+    background: #fff0ef;
+    color: #c0392b;
+    text-align: center;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.footer {
+    text-align: center;
+    color: #a0aab3;
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+@media(max-width:480px) {
+    .login-box {
+        padding: 32px 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+    <div class="logo">🔐</div>
+
+    <h1>เข้าสู่ระบบแอดมิน</h1>
+    <div class="subtitle">ระบบจัดการคิวร้านอาหาร</div>
+
+    <form id="loginForm">
+
+        <label for="email">อีเมลผู้ดูแลระบบ</label>
+        <input
+            type="email"
+            id="email"
+            placeholder="กรอกอีเมล"
+            autocomplete="username"
+            required
+        >
+
+        <label for="password">รหัสผ่าน</label>
+        <input
+            type="password"
+            id="password"
+            placeholder="กรอกรหัสผ่าน"
+            autocomplete="current-password"
+            required
+        >
+
+        <button type="submit" id="loginButton">
+            เข้าสู่ระบบ
+        </button>
+
+    </form>
+
+    <div id="error"></div>
+
+    <div class="footer">
+        RESTAURANT QUEUE MANAGEMENT SYSTEM
+    </div>
+
+</div>
+
+<script type="module">
+
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+    getAuth,
+    signInWithEmailAndPassword,
+    setPersistence,
+    browserLocalPersistence
+} from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+
+// Firebase Config
+const firebaseConfig = {
+    apiKey: "AIzaSyCinwLrAnugbxn2X60C8qTqBHWNDXzHB7c",
+    authDomain: "restaurantqueue-80705.firebaseapp.com",
+    databaseURL: "https://restaurantqueue-80705-default-rtdb.firebaseio.com",
+    projectId: "restaurantqueue-80705",
+    storageBucket: "restaurantqueue-80705.firebasestorage.app",
+    messagingSenderId: "944772230709",
+    appId: "1:944772230709:web:8a73bee17f067c8c48cb7c",
+    measurementId: "G-8NK846F8XE"
+};
+
+
+// เริ่มต้น Firebase
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+
+// Elements
+const loginForm = document.getElementById("loginForm");
+const emailInput = document.getElementById("email");
+const passwordInput = document.getElementById("password");
+const loginButton = document.getElementById("loginButton");
+const errorBox = document.getElementById("error");
+
+let isLoggingIn = false;
+
+
+// แสดง Error
+function showError(message) {
+    errorBox.textContent = "❌ " + message;
+    errorBox.style.display = "block";
+}
+
+
+// แปล Error
+function getErrorMessage(error) {
+
+    const messages = {
+        "auth/invalid-api-key":
+            "API Key ไม่ถูกต้อง",
+
+        "auth/api-key-not-valid":
+            "API Key ใช้งานไม่ได้ กรุณาตรวจสอบ Firebase Config",
+
+        "auth/invalid-email":
+            "รูปแบบอีเมลไม่ถูกต้อง",
+
+        "auth/invalid-credential":
+            "อีเมลหรือรหัสผ่านไม่ถูกต้อง",
+
+        "auth/wrong-password":
+            "รหัสผ่านไม่ถูกต้อง",
+
+        "auth/user-not-found":
+            "ไม่พบบัญชีผู้ใช้นี้",
+
+        "auth/user-disabled":
+            "บัญชีนี้ถูกปิดใช้งาน",
+
+        "auth/too-many-requests":
+            "ลองเข้าสู่ระบบหลายครั้งเกินไป กรุณารอสักครู่",
+
+        "auth/network-request-failed":
+            "ไม่สามารถเชื่อมต่ออินเทอร์เน็ตได้",
+
+        "auth/operation-not-allowed":
+            "กรุณาเปิด Email/Password ใน Firebase",
+
+        "auth/unauthorized-domain":
+            "โดเมนเว็บไซต์นี้ยังไม่ได้รับอนุญาตใน Firebase"
+    };
+
+    return messages[error.code] ||
+        "เกิดข้อผิดพลาด: " + (error.code || error.message);
+}
+
+
+// Login
+loginForm.addEventListener("submit", async (event) => {
+
+    event.preventDefault();
+
+    if (isLoggingIn) return;
+
+    errorBox.style.display = "none";
+    errorBox.textContent = "";
+
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+
+    if (!email || !password) {
+        showError("กรุณากรอกอีเมลและรหัสผ่าน");
+        return;
+    }
+
+    isLoggingIn = true;
+    loginButton.disabled = true;
+    loginButton.textContent = "กำลังตรวจสอบ...";
+
+    try {
+
+        // จดจำสถานะการเข้าสู่ระบบ
+        await setPersistence(
+            auth,
+            browserLocalPersistence
+        );
+
+        // ตรวจสอบบัญชีกับ Firebase
+        const result = await signInWithEmailAndPassword(
+            auth,
+            email,
+            password
+        );
+
+        if (!result.user) {
+            throw new Error("ไม่พบข้อมูลผู้ใช้");
+        }
+
+        loginButton.textContent = "เข้าสู่ระบบสำเร็จ";
+
+        // เปลี่ยนไปหน้า Admin หลัง Login สำเร็จ
+        window.location.assign("./admin.html");
+
+    } catch (error) {
+
+        console.error("LOGIN ERROR:", error);
+
+        showError(getErrorMessage(error));
+
+        isLoggingIn = false;
+        loginButton.disabled = false;
+        loginButton.textContent = "เข้าสู่ระบบ";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

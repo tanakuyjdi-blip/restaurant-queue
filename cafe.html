@@ -1,0 +1,676 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MILK BROWN - Premium Café</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --cream: #fff5e8;
+    --milk: #e8c9a7;
+    --caramel: #b77b4e;
+    --brown: #704329;
+    --dark: #32190e;
+}
+
+body {
+    font-family: 'Kanit', sans-serif;
+    min-height: 100vh;
+    padding: 30px 15px;
+    color: var(--dark);
+    background:
+        radial-gradient(ellipse at 50% 10%, #f0c99e 0%, transparent 35%),
+        radial-gradient(ellipse at 0% 90%, #9b603b 0%, transparent 35%),
+        linear-gradient(135deg,#32190e,#805034,#d5a77e);
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 700px;
+    margin: auto;
+}
+
+/* HEADER */
+.header {
+    background: linear-gradient(135deg,#fffaf2,#e8c9a7);
+    border: 2px solid #f8dfc2;
+    border-radius: 25px;
+    padding: 24px 15px;
+    text-align: center;
+    margin-bottom: 22px;
+    box-shadow: 0 12px 30px rgba(30,12,4,.3);
+}
+
+.header h1 {
+    font-size: 40px;
+    font-weight: 800;
+    color: #704329;
+    text-shadow: 2px 3px 0 #d9b38c;
+}
+
+.header p {
+    font-size: 14px;
+    color: #9b704c;
+    letter-spacing: 4px;
+}
+
+/* HERO DRINKS */
+.drink-stage {
+    position: relative;
+    height: 390px;
+    border-radius: 28px;
+    overflow: hidden;
+    margin-bottom: 25px;
+    border: 3px solid #f3d4b2;
+    background:
+        radial-gradient(ellipse at 50% 40%,#f7d8ae 0%,#c18a5c 48%,#60351f 100%);
+    box-shadow: 0 18px 40px rgba(25,10,3,.45);
+}
+
+.drink-stage::before {
+    content: "";
+    position: absolute;
+    width: 330px;
+    height: 330px;
+    border: 2px solid rgba(255,240,215,.5);
+    border-radius: 50%;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow:
+        0 0 30px rgba(255,230,190,.3),
+        inset 0 0 30px rgba(255,230,190,.2);
+}
+
+.stage-light {
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff1d5;
+    filter: blur(65px);
+    opacity: .6;
+}
+
+.splash {
+    position: absolute;
+    font-size: 35px;
+    color: #fff1db;
+    opacity: .9;
+    animation: sparkle 3s infinite ease-in-out;
+}
+
+.splash.one { top: 40px; left: 12%; }
+.splash.two { top: 80px; right: 12%; animation-delay: .8s; }
+.splash.three { bottom: 70px; left: 8%; animation-delay: 1.3s; }
+.splash.four { bottom: 55px; right: 10%; animation-delay: .5s; }
+
+@keyframes sparkle {
+    0%,100% { transform: scale(.8) rotate(0); opacity: .5; }
+    50% { transform: scale(1.2) rotate(25deg); opacity: 1; }
+}
+
+.cups {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    padding-top: 8px;
+}
+
+.cup {
+    width: 32%;
+    max-width: 205px;
+    filter: drop-shadow(0 15px 12px rgba(45,20,8,.35));
+    animation: floating 3s ease-in-out infinite;
+}
+
+.cup.left {
+    transform: translateY(38px) rotate(-9deg) scale(.82);
+    animation-delay: .4s;
+}
+
+.cup.center {
+    z-index: 2;
+    transform: translateY(-5px) scale(1.12);
+}
+
+.cup.right {
+    transform: translateY(38px) rotate(9deg) scale(.82);
+    animation-delay: .8s;
+}
+
+@keyframes floating {
+    0%,100% { margin-top: 0; }
+    50% { margin-top: -13px; }
+}
+
+.stage-caption {
+    position: absolute;
+    z-index: 3;
+    bottom: 18px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: white;
+    text-shadow: 0 3px 10px #32190e;
+}
+
+.stage-caption h2 {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.stage-caption p {
+    color: #ffe3c3;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+/* SIGNATURE */
+.signature {
+    text-align: center;
+    margin: 5px 0 22px;
+}
+
+.signature span {
+    display: inline-block;
+    padding: 9px 24px;
+    border-radius: 30px;
+    background: linear-gradient(135deg,#f7e2c7,#c18a5c);
+    color: #60351f;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    box-shadow: 0 5px 15px rgba(30,10,3,.2);
+}
+
+/* FORM */
+.card {
+    background: linear-gradient(145deg,#fffaf3,#ecd6bd);
+    border: 2px solid #f5dec4;
+    border-radius: 27px;
+    padding: 32px;
+    margin-bottom: 20px;
+    box-shadow: 0 15px 35px rgba(30,12,4,.3);
+}
+
+.card h2 {
+    text-align: center;
+    font-size: 30px;
+    color: #704329;
+    margin-bottom: 7px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #a18468;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    margin-bottom: 7px;
+    color: #765238;
+    font-weight: 600;
+}
+
+input {
+    width: 100%;
+    padding: 17px;
+    border: 2px solid #e5d3bf;
+    border-radius: 15px;
+    font-family: 'Kanit', sans-serif;
+    font-size: 18px;
+    margin-bottom: 18px;
+    outline: none;
+    background: #fffdf9;
+    color: #604b3a;
+    transition: .25s;
+}
+
+input::placeholder {
+    color: #b4a08b;
+}
+
+input:focus {
+    border-color: #a8734d;
+    box-shadow: 0 0 0 4px rgba(181,139,104,.15);
+}
+
+/* BUTTON */
+.queue-btn {
+    width: 100%;
+    padding: 18px;
+    border: 0;
+    border-radius: 16px;
+    background: linear-gradient(135deg,#c18a5c,#805034,#3b1e11);
+    color: white;
+    font-family: 'Kanit', sans-serif;
+    font-size: 23px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(65,32,15,.3);
+    transition: .25s;
+}
+
+.queue-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 13px 25px rgba(65,32,15,.4);
+}
+
+.queue-btn:disabled {
+    background: #bdb0a2;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* BACK */
+.back-button {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background: #fffaf3;
+    color: #765238;
+    text-decoration: none;
+    font-size: 21px;
+    font-weight: 600;
+    padding: 18px;
+    border: 2px solid #e4d2be;
+    border-radius: 16px;
+    transition: .25s;
+}
+
+.back-button:hover {
+    background: #f0ddc7;
+    transform: translateY(-2px);
+}
+
+.footer {
+    text-align: center;
+    color: #ffe7ce;
+    font-size: 13px;
+    margin-top: 25px;
+    letter-spacing: 2px;
+}
+
+/* MOBILE */
+@media(max-width:600px) {
+    body { padding: 18px 12px; }
+
+    .header h1 { font-size: 31px; }
+
+    .drink-stage { height: 310px; }
+
+    .cup { width: 34%; }
+
+    .stage-caption h2 { font-size: 24px; }
+
+    .card { padding: 25px 18px; }
+
+    .card h2 { font-size: 26px; }
+
+    input { font-size: 16px; }
+
+    .queue-btn { font-size: 20px; }
+
+    .back-button { font-size: 19px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header class="header">
+        <h1>☕ ร้านน้ำคาเฟ่</h1>
+        <p>MILK BROWN PREMIUM CAFÉ</p>
+    </header>
+
+    <!-- ภาพแก้วเครื่องดื่มแบบ SVG -->
+    <section class="drink-stage">
+
+        <div class="stage-light"></div>
+
+        <div class="splash one">✦</div>
+        <div class="splash two">✧</div>
+        <div class="splash three">✦</div>
+        <div class="splash four">✧</div>
+
+        <div class="cups">
+
+            <!-- แก้วกาแฟ -->
+            <svg class="cup left" viewBox="0 0 180 260">
+                <defs>
+                    <linearGradient id="coffee" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#f2d0a6"/>
+                        <stop offset="45%" stop-color="#a65e32"/>
+                        <stop offset="100%" stop-color="#542b19"/>
+                    </linearGradient>
+                    <linearGradient id="glass1" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#ffffff" stop-opacity=".65"/>
+                        <stop offset="50%" stop-color="#fff" stop-opacity=".08"/>
+                        <stop offset="100%" stop-color="#fff" stop-opacity=".5"/>
+                    </linearGradient>
+                </defs>
+
+                <path d="M76 48 L110 5 L119 9 L92 55"
+                      stroke="#4b2616" stroke-width="9" fill="none"
+                      stroke-linecap="round"/>
+
+                <path d="M27 68 L43 232 Q90 251 137 232 L153 68 Z"
+                      fill="url(#glass1)" stroke="#fff0d9" stroke-width="4"/>
+
+                <path d="M36 90 L49 223 Q90 238 131 223 L144 90 Z"
+                      fill="url(#coffee)"/>
+
+                <path d="M40 120 Q85 96 140 120"
+                      fill="none" stroke="#f8dfbd" stroke-width="10"/>
+
+                <path d="M44 145 Q90 166 136 145"
+                      fill="none" stroke="#e9bd8e" stroke-width="6"/>
+
+                <g fill="#4a2618">
+                    <circle cx="62" cy="205" r="8"/>
+                    <circle cx="83" cy="220" r="8"/>
+                    <circle cx="105" cy="203" r="8"/>
+                    <circle cx="122" cy="219" r="7"/>
+                </g>
+
+                <ellipse cx="90" cy="68" rx="64" ry="15"
+                         fill="#f9e6cd" stroke="#fff" stroke-width="3"/>
+                <ellipse cx="90" cy="68" rx="53" ry="9"
+                         fill="#8b4c2b"/>
+
+                <path d="M43 91 Q52 130 53 195"
+                      stroke="#fff" stroke-width="6" opacity=".5" fill="none"/>
+            </svg>
+
+            <!-- แก้วชาไข่มุกตรงกลาง -->
+            <svg class="cup center" viewBox="0 0 200 290">
+                <defs>
+                    <linearGradient id="milk" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#fff0d9"/>
+                        <stop offset="40%" stop-color="#d9a06a"/>
+                        <stop offset="100%" stop-color="#9b552c"/>
+                    </linearGradient>
+                    <linearGradient id="glass2" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#fff" stop-opacity=".75"/>
+                        <stop offset="50%" stop-color="#fff" stop-opacity=".08"/>
+                        <stop offset="100%" stop-color="#fff" stop-opacity=".55"/>
+                    </linearGradient>
+                </defs>
+
+                <path d="M88 56 L119 5 L130 10 L104 66"
+                      stroke="#482315" stroke-width="11"
+                      fill="none" stroke-linecap="round"/>
+
+                <ellipse cx="100" cy="73" rx="72" ry="18"
+                         fill="#f6e6d2" stroke="#fff" stroke-width="4"/>
+
+                <path d="M30 76 L49 260 Q100 281 151 260 L170 76 Z"
+                      fill="url(#glass2)" stroke="#fff1df" stroke-width="4"/>
+
+                <path d="M39 95 L55 251 Q100 269 145 251 L161 95 Z"
+                      fill="url(#milk)"/>
+
+                <path d="M43 111 Q80 135 157 105"
+                      fill="none" stroke="#fff0d9" stroke-width="12"/>
+
+                <path d="M45 145 Q90 112 154 150"
+                      fill="none" stroke="#8d4926" stroke-width="8"/>
+
+                <path d="M48 170 Q100 193 152 166"
+                      fill="none" stroke="#f4d2a7" stroke-width="8"/>
+
+                <g fill="#32190e" stroke="#5d3521" stroke-width="2">
+                    <circle cx="61" cy="224" r="11"/>
+                    <circle cx="87" cy="240" r="11"/>
+                    <circle cx="112" cy="224" r="11"/>
+                    <circle cx="137" cy="240" r="11"/>
+                    <circle cx="73" cy="259" r="10"/>
+                    <circle cx="102" cy="260" r="10"/>
+                    <circle cx="129" cy="258" r="10"/>
+                </g>
+
+                <ellipse cx="100" cy="74" rx="70" ry="13"
+                         fill="#fff4e5" stroke="#fff" stroke-width="3"/>
+                <ellipse cx="100" cy="74" rx="59" ry="8"
+                         fill="#b8794c"/>
+
+                <path d="M48 100 Q59 155 62 210"
+                      stroke="#fff" stroke-width="8" opacity=".6" fill="none"/>
+                <path d="M145 112 Q151 154 147 190"
+                      stroke="#fff" stroke-width="5" opacity=".35" fill="none"/>
+            </svg>
+
+            <!-- แก้วนมคาราเมล -->
+            <svg class="cup right" viewBox="0 0 180 260">
+                <defs>
+                    <linearGradient id="caramel" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#ffe6bf"/>
+                        <stop offset="45%" stop-color="#c58a51"/>
+                        <stop offset="100%" stop-color="#79401f"/>
+                    </linearGradient>
+                </defs>
+
+                <path d="M72 52 L112 5 L120 10 L89 60"
+                      stroke="#472315" stroke-width="9"
+                      fill="none" stroke-linecap="round"/>
+
+                <path d="M27 68 L43 232 Q90 251 137 232 L153 68 Z"
+                      fill="#fff" fill-opacity=".18"
+                      stroke="#fff1dd" stroke-width="4"/>
+
+                <path d="M36 90 L49 223 Q90 238 131 223 L144 90 Z"
+                      fill="url(#caramel)"/>
+
+                <path d="M39 120 Q90 150 141 120"
+                      stroke="#f9e4c7" stroke-width="10" fill="none"/>
+
+                <path d="M50 145 Q90 120 130 145"
+                      stroke="#fff0d8" stroke-width="7" fill="none"/>
+
+                <path d="M60 165 Q90 180 120 165"
+                      stroke="#8b4c2b" stroke-width="6" fill="none"/>
+
+                <ellipse cx="90" cy="68" rx="64" ry="15"
+                         fill="#f9e6cd" stroke="#fff" stroke-width="3"/>
+                <ellipse cx="90" cy="68" rx="53" ry="9"
+                         fill="#c18a5c"/>
+
+                <path d="M43 91 Q52 130 53 195"
+                      stroke="#fff" stroke-width="6" opacity=".5" fill="none"/>
+            </svg>
+
+        </div>
+
+        <div class="stage-caption">
+            <h2>COFFEE & MILK</h2>
+            <p>FRESH DRINKS • HAPPY MOMENTS</p>
+        </div>
+
+    </section>
+
+    <div class="signature">
+        <span>✦ OUR SIGNATURE DRINKS ✦</span>
+    </div>
+
+    <!-- แบบฟอร์มรับคิว -->
+    <div class="card">
+
+        <h2>📝 รับบัตรคิว</h2>
+        <p class="subtitle">กรอกข้อมูลเพื่อรับคิวของคุณ</p>
+
+        <label for="customerName">👤 ชื่อลูกค้า</label>
+        <input
+            type="text"
+            id="customerName"
+            placeholder="กรอกชื่อของคุณ"
+            autocomplete="off"
+        >
+
+        <label for="customerPhone">📱 เบอร์โทรศัพท์</label>
+        <input
+            type="tel"
+            id="customerPhone"
+            placeholder="กรอกเบอร์โทรศัพท์ 10 หลัก"
+            inputmode="numeric"
+            maxlength="10"
+            autocomplete="tel"
+        >
+
+        <button
+            class="queue-btn"
+            id="queueButton"
+            onclick="bookQueue()"
+        >
+            🎫 รับบัตรคิว
+        </button>
+
+    </div>
+
+    <a href="index.html" class="back-button">
+        ← กลับไปเลือกหน้าร้าน
+    </a>
+
+    <div class="footer">
+        ☕ THANK YOU FOR CHOOSING OUR CAFÉ
+    </div>
+
+</div>
+
+<script type="module">
+
+import {
+    initializeApp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+    getDatabase,
+    ref,
+    get,
+    push,
+    set
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCinwLrAnugbxn2X60C8QbTQbHWNDXzHB7c",
+    authDomain: "restaurantqueue-80705.firebaseapp.com",
+    databaseURL: "https://restaurantqueue-80705-default-rtdb.firebaseio.com",
+    projectId: "restaurantqueue-80705",
+    storageBucket: "restaurantqueue-80705.firebasestorage.app",
+    messagingSenderId: "944772230709",
+    appId: "1:944772230709:web:8a73bee17f067c8c48cb7c"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+const SHOP = "A";
+const queuesRef = ref(db, "queues");
+
+window.bookQueue = async function() {
+
+    const nameInput = document.getElementById("customerName");
+    const phoneInput = document.getElementById("customerPhone");
+    const button = document.getElementById("queueButton");
+
+    const name = nameInput.value.trim();
+    const phone = phoneInput.value.trim();
+
+    if (name === "") {
+        alert("กรุณากรอกชื่อลูกค้า");
+        nameInput.focus();
+        return;
+    }
+
+    if (!/^[0-9]{10}$/.test(phone)) {
+        alert("กรุณากรอกเบอร์โทรศัพท์ 10 หลัก");
+        phoneInput.focus();
+        return;
+    }
+
+    try {
+
+        button.disabled = true;
+        button.textContent = "⏳ กำลังรับคิว...";
+
+        const snapshot = await get(queuesRef);
+        const data = snapshot.val() || {};
+
+        let max = 0;
+
+        Object.values(data).forEach(queue => {
+
+            if (queue && queue.shop === SHOP) {
+
+                const number = Number(queue.queueNumber) || 0;
+
+                if (number > max) {
+                    max = number;
+                }
+            }
+        });
+
+        const next = max + 1;
+        const queueNumber = "A" + String(next).padStart(3, "0");
+
+        const newQueueRef = push(queuesRef);
+
+        await set(newQueueRef, {
+            shop: SHOP,
+            queueNumber: next,
+            number: queueNumber,
+            name: name,
+            phone: phone,
+            status: "waiting",
+            createdAt: Date.now()
+        });
+
+        window.location.href =
+            "waiting.html?queue=" +
+            encodeURIComponent(queueNumber) +
+            "&name=" +
+            encodeURIComponent(name);
+
+    } catch(error) {
+
+        console.error(error);
+
+        alert("ไม่สามารถรับคิวได้\n\n" + error.message);
+
+        button.disabled = false;
+        button.textContent = "🎫 รับบัตรคิว";
+    }
+};
+
+</script>
+
+</body>
+</html>

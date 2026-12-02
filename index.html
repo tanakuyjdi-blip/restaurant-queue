@@ -1,0 +1,718 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ระบบจองคิวร้านอาหาร | Ultimate Food Zone</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --cream: #fff3e2;
+    --brown: #704329;
+}
+
+body {
+    font-family: 'Kanit', sans-serif;
+    min-height: 100vh;
+    padding: 30px 16px 45px;
+    background:
+        radial-gradient(circle at 15% 10%,rgba(255,220,180,.35),transparent 35%),
+        radial-gradient(circle at 90% 80%,rgba(255,125,75,.22),transparent 35%),
+        linear-gradient(135deg,#493326,#654735 50%,#3d2920);
+    color: white;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* HEADER */
+.header {
+    text-align: center;
+    padding: 30px 15px;
+    margin-bottom: 30px;
+    border-radius: 25px;
+    background: linear-gradient(135deg,#fff3e2,#d5aa80);
+    border: 2px solid #ffe4c5;
+    box-shadow: 0 12px 35px rgba(0,0,0,.3);
+}
+
+.header h1 {
+    color: #58331e;
+    font-size: 39px;
+    font-weight: 800;
+}
+
+.header p {
+    color: #906b4c;
+    letter-spacing: 3px;
+    font-size: 14px;
+}
+
+.header-tag {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 6px 18px;
+    border-radius: 30px;
+    background: #704329;
+    color: #fff1df;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* SECTION */
+.section-title {
+    text-align: center;
+    font-size: 28px;
+    margin: 32px 0 20px;
+}
+
+.section-title span {
+    color: #f2c18f;
+}
+
+/* SHOP GRID */
+.shops {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.shop-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    min-width: 0;
+}
+
+.shop {
+    position: relative;
+    min-height: 410px;
+    padding: 25px 20px;
+    border-radius: 27px;
+    overflow: hidden;
+    transition: .35s;
+    box-shadow: 0 15px 35px rgba(0,0,0,.4);
+}
+
+.shop:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 22px 45px rgba(0,0,0,.55);
+}
+
+.shop-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.shop::before {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    top: 90px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255,255,255,.12);
+    filter: blur(30px);
+}
+
+/* SHOP THEMES */
+.cafe-shop {
+    background: radial-gradient(circle at 50% 30%,#f4d1a8,transparent 45%),
+                linear-gradient(145deg,#fff3e2,#c08a5c 60%,#694027);
+    border: 2px solid #e8c49e;
+    color: #4e2c19;
+}
+
+.mala-shop {
+    background: radial-gradient(circle at 50% 35%,rgba(255,90,24,.65),transparent 45%),
+                linear-gradient(145deg,#3b1711,#741b12 55%,#170b09);
+    border: 2px solid #ff572d;
+    color: white;
+}
+
+.order-shop {
+    background: radial-gradient(circle at 50% 35%,#ffd27c,transparent 45%),
+                linear-gradient(145deg,#fff0c5,#e58b32 60%,#8a421d);
+    border: 2px solid #ffc45c;
+    color: #542d16;
+}
+
+.noodle-shop {
+    background: radial-gradient(circle at 50% 35%,#ffe0a0,transparent 45%),
+                linear-gradient(145deg,#fff1d0,#c78b3d 60%,#70421f);
+    border: 2px solid #f3c477;
+    color: #4d2d16;
+}
+
+.chicken-shop {
+    background: radial-gradient(circle at 50% 35%,#fff0a8,transparent 45%),
+                linear-gradient(145deg,#fff5d8,#d7a83f 60%,#79501d);
+    border: 2px solid #ffdc75;
+    color: #513817;
+}
+
+.curry-shop {
+    background: radial-gradient(circle at 50% 35%,#ffbd75,transparent 45%),
+                linear-gradient(145deg,#ffe5c5,#c65c31 60%,#652817);
+    border: 2px solid #ff9a60;
+    color: white;
+}
+
+/* SHOP CONTENT */
+.shop-badge {
+    display: inline-block;
+    padding: 6px 15px;
+    border-radius: 30px;
+    background: rgba(255,255,255,.3);
+    border: 1px solid rgba(255,255,255,.4);
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.shop h2 {
+    font-size: 27px;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+
+.shop-description {
+    font-size: 13px;
+    opacity: .85;
+}
+
+.food-art {
+    height: 190px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 8px 0;
+}
+
+.food-emoji {
+    font-size: 105px;
+    filter: drop-shadow(0 12px 12px rgba(0,0,0,.3));
+    animation: foodFloat 3s ease-in-out infinite;
+}
+
+@keyframes foodFloat {
+    0%,100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-13px) rotate(3deg); }
+}
+
+.shop-features {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 10px 0 18px;
+}
+
+.shop-features span {
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.25);
+    font-size: 11px;
+    border: 1px solid rgba(255,255,255,.25);
+}
+
+.shop-button {
+    display: block;
+    padding: 12px;
+    border-radius: 15px;
+    font-size: 17px;
+    font-weight: 700;
+    background: rgba(60,30,15,.85);
+    color: white;
+    box-shadow: 0 7px 15px rgba(0,0,0,.2);
+    transition: .25s;
+}
+
+.shop:hover .shop-button {
+    transform: scale(1.03);
+    background: #3d2114;
+}
+
+/* QUEUE STATUS */
+.status-heading {
+    text-align: center;
+    margin: 40px 0 20px;
+}
+
+.status-heading h2 {
+    font-size: 29px;
+}
+
+.status-heading p {
+    color: #f0d5bd;
+    font-size: 14px;
+}
+
+.status-container {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.status-shop {
+    padding: 22px 15px;
+    text-align: center;
+    border-radius: 23px;
+    background: linear-gradient(145deg,#fffaf2,#e8d1b8);
+    color: #593c29;
+    box-shadow: 0 10px 25px rgba(0,0,0,.3);
+}
+
+.status-shop h2 {
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.queue-label {
+    font-size: 14px;
+    opacity: .75;
+}
+
+.queue-number {
+    font-size: 43px;
+    font-weight: 800;
+    margin: 5px 0 15px;
+    color: #94603d;
+}
+
+.status-divider {
+    height: 1px;
+    background: currentColor;
+    opacity: .15;
+    margin: 12px 0;
+}
+
+.total-label {
+    font-size: 14px;
+    opacity: .75;
+}
+
+.total-number {
+    font-size: 29px;
+    font-weight: 800;
+    color: #93603c;
+}
+
+.live {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 12px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    opacity: .8;
+}
+
+.live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #27bd6a;
+    box-shadow: 0 0 10px #27bd6a;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .45; transform: scale(.75); }
+}
+
+/* ADMIN */
+.admin-area {
+    text-align: center;
+    margin-top: 35px;
+}
+
+.admin-button {
+    display: inline-block;
+    background: linear-gradient(135deg,#fff4e5,#d9b18a);
+    color: #58351f;
+    padding: 15px 30px;
+    border-radius: 14px;
+    text-decoration: none;
+    font-weight: 700;
+    box-shadow: 0 7px 18px rgba(0,0,0,.3);
+    transition: .25s;
+}
+
+.admin-button:hover {
+    transform: translateY(-4px);
+    background: #fff;
+}
+
+.footer {
+    text-align: center;
+    color: #f0d5bd;
+    margin-top: 30px;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+/* MOBILE */
+@media(max-width:900px) {
+    .shops,
+    .status-container {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px) {
+    body {
+        padding: 18px 12px 35px;
+    }
+
+    .header h1 {
+        font-size: 29px;
+    }
+
+    .shops,
+    .status-container {
+        grid-template-columns: 1fr;
+    }
+
+    .shop {
+        min-height: 390px;
+    }
+
+    .food-art {
+        height: 180px;
+    }
+
+    .section-title {
+        font-size: 23px;
+    }
+
+    .status-heading h2 {
+        font-size: 24px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+    <header class="header">
+        <h1>🍽 FOOD QUEUE</h1>
+        <p>RESTAURANT • CAFÉ • HOTPOT</p>
+        <div class="header-tag">ULTIMATE FOOD ZONE</div>
+    </header>
+
+    <h2 class="section-title">
+        ✦ <span>เลือกร้านที่คุณต้องการ</span> ✦
+    </h2>
+
+    <div class="shops">
+
+        <!-- CAFE -->
+        <a href="./cafe.html" class="shop-link">
+            <div class="shop cafe-shop">
+                <div class="shop-content">
+                    <div class="shop-badge">MILK BROWN CAFÉ</div>
+                    <h2>☕ ร้านน้ำคาเฟ่</h2>
+                    <p class="shop-description">เครื่องดื่มและของหวานสุดพรีเมียม</p>
+                    <div class="food-art"><div class="food-emoji">🧋</div></div>
+                    <div class="shop-features">
+                        <span>🧋 ชาไข่มุก</span>
+                        <span>☕ กาแฟ</span>
+                        <span>🥛 นมสด</span>
+                    </div>
+                    <div class="shop-button">เข้าสู่ร้านคาเฟ่ →</div>
+                </div>
+            </div>
+        </a>
+
+        <!-- SHABU -->
+        <a href="./mala.html" class="shop-link">
+            <div class="shop mala-shop">
+                <div class="shop-content">
+                    <div class="shop-badge">FIRE HOTPOT</div>
+                    <h2>🌶️ ร้านชาบู</h2>
+                    <p class="shop-description">หม้อไฟร้อนแรง เผ็ดชาแบบต้นตำรับ</p>
+                    <div class="food-art"><div class="food-emoji">🍲</div></div>
+                    <div class="shop-features">
+                        <span>🍲 ชาบู</span>
+                        <span>🌶️ หม่าล่า</span>
+                        <span>🔥 ของย่าง</span>
+                    </div>
+                    <div class="shop-button">เข้าสู่ร้านชาบู →</div>
+                </div>
+            </div>
+        </a>
+
+        <!-- MADE TO ORDER -->
+        <a href="./order.html" class="shop-link">
+            <div class="shop order-shop">
+                <div class="shop-content">
+                    <div class="shop-badge">MADE TO ORDER</div>
+                    <h2>🍳 ร้านอาหารตามสั่ง</h2>
+                    <p class="shop-description">อร่อยครบเครื่อง ปรุงสดใหม่ทุกจาน</p>
+                    <div class="food-art"><div class="food-emoji">🍳</div></div>
+                    <div class="shop-features">
+                        <span>🍛 ข้าวผัด</span>
+                        <span>🌿 กะเพรา</span>
+                        <span>🍳 ผัดซีอิ๊ว</span>
+                    </div>
+                    <div class="shop-button">เข้าสู่ร้านอาหารตามสั่ง →</div>
+                </div>
+            </div>
+        </a>
+
+        <!-- NOODLES -->
+        <a href="./noodle.html" class="shop-link">
+            <div class="shop noodle-shop">
+                <div class="shop-content">
+                    <div class="shop-badge">NOODLE HOUSE</div>
+                    <h2>🍜 ร้านก๋วยเตี๋ยว</h2>
+                    <p class="shop-description">น้ำซุปเข้มข้น เส้นเหนียวนุ่ม</p>
+                    <div class="food-art"><div class="food-emoji">🍜</div></div>
+                    <div class="shop-features">
+                        <span>🍜 ก๋วยเตี๋ยวน้ำ</span>
+                        <span>🥢 ก๋วยเตี๋ยวแห้ง</span>
+                        <span>🍲 เย็นตาโฟ</span>
+                    </div>
+                    <div class="shop-button">เข้าสู่ร้านก๋วยเตี๋ยว →</div>
+                </div>
+            </div>
+        </a>
+
+        <!-- CHICKEN RICE -->
+        <a href="./chicken.html" class="shop-link">
+            <div class="shop chicken-shop">
+                <div class="shop-content">
+                    <div class="shop-badge">CHICKEN RICE</div>
+                    <h2>🍗 ร้านข้าวมันไก่</h2>
+                    <p class="shop-description">ข้าวมันหอม ๆ ไก่นุ่มเต็มคำ</p>
+                    <div class="food-art"><div class="food-emoji">🍗</div></div>
+                    <div class="shop-features">
+                        <span>🍗 ไก่ต้ม</span>
+                        <span>🔥 ไก่ทอด</span>
+                        <span>🍚 ข้าวมัน</span>
+                    </div>
+                    <div class="shop-button">เข้าสู่ร้านข้าวมันไก่ →</div>
+                </div>
+            </div>
+        </a>
+
+        <!-- CURRY -->
+        <a href="./curry.html" class="shop-link">
+            <div class="shop curry-shop">
+                <div class="shop-content">
+                    <div class="shop-badge">THAI CURRY</div>
+                    <h2>🍛 ร้านข้าวแกง</h2>
+                    <p class="shop-description">กับข้าวหลากหลาย อิ่มอร่อยทุกวัน</p>
+                    <div class="food-art"><div class="food-emoji">🍛</div></div>
+                    <div class="shop-features">
+                        <span>🥘 แกงเขียวหวาน</span>
+                        <span>🍳 ไข่พะโล้</span>
+                        <span>🌶️ ผัดเผ็ด</span>
+                    </div>
+                    <div class="shop-button">เข้าสู่ร้านข้าวแกง →</div>
+                </div>
+            </div>
+        </a>
+
+    </div>
+
+    <!-- QUEUE STATUS -->
+    <div class="status-heading">
+        <h2>📊 สถานะคิวของทั้ง 6 ร้าน</h2>
+        <p>ตรวจสอบสถานะคิวได้แบบเรียลไทม์</p>
+    </div>
+
+    <div class="status-container">
+
+        <div class="status-shop">
+            <h2>☕ ร้านน้ำคาเฟ่</h2>
+            <div class="queue-label">📢 คิวล่าสุดที่ออก</div>
+            <div class="queue-number" id="statusA">A000</div>
+            <div class="status-divider"></div>
+            <div class="total-label">👥 จำนวนคิวทั้งหมด</div>
+            <div class="total-number" id="totalA">0 คิว</div>
+            <div class="live"><span class="live-dot"></span> LIVE STATUS</div>
+        </div>
+
+        <div class="status-shop">
+            <h2>🌶️ ร้านชาบู</h2>
+            <div class="queue-label">📢 คิวล่าสุดที่ออก</div>
+            <div class="queue-number" id="statusB">B000</div>
+            <div class="status-divider"></div>
+            <div class="total-label">👥 จำนวนคิวทั้งหมด</div>
+            <div class="total-number" id="totalB">0 คิว</div>
+            <div class="live"><span class="live-dot"></span> LIVE STATUS</div>
+        </div>
+
+        <div class="status-shop">
+            <h2>🍳 ร้านอาหารตามสั่ง</h2>
+            <div class="queue-label">📢 คิวล่าสุดที่ออก</div>
+            <div class="queue-number" id="statusC">C000</div>
+            <div class="status-divider"></div>
+            <div class="total-label">👥 จำนวนคิวทั้งหมด</div>
+            <div class="total-number" id="totalC">0 คิว</div>
+            <div class="live"><span class="live-dot"></span> LIVE STATUS</div>
+        </div>
+
+        <div class="status-shop">
+            <h2>🍜 ร้านก๋วยเตี๋ยว</h2>
+            <div class="queue-label">📢 คิวล่าสุดที่ออก</div>
+            <div class="queue-number" id="statusD">D000</div>
+            <div class="status-divider"></div>
+            <div class="total-label">👥 จำนวนคิวทั้งหมด</div>
+            <div class="total-number" id="totalD">0 คิว</div>
+            <div class="live"><span class="live-dot"></span> LIVE STATUS</div>
+        </div>
+
+        <div class="status-shop">
+            <h2>🍗 ร้านข้าวมันไก่</h2>
+            <div class="queue-label">📢 คิวล่าสุดที่ออก</div>
+            <div class="queue-number" id="statusE">E000</div>
+            <div class="status-divider"></div>
+            <div class="total-label">👥 จำนวนคิวทั้งหมด</div>
+            <div class="total-number" id="totalE">0 คิว</div>
+            <div class="live"><span class="live-dot"></span> LIVE STATUS</div>
+        </div>
+
+        <div class="status-shop">
+            <h2>🍛 ร้านข้าวแกง</h2>
+            <div class="queue-label">📢 คิวล่าสุดที่ออก</div>
+            <div class="queue-number" id="statusF">F000</div>
+            <div class="status-divider"></div>
+            <div class="total-label">👥 จำนวนคิวทั้งหมด</div>
+            <div class="total-number" id="totalF">0 คิว</div>
+            <div class="live"><span class="live-dot"></span> LIVE STATUS</div>
+        </div>
+
+    </div>
+
+    <div class="admin-area">
+        <a href="./admin-login.html" class="admin-button">
+            🔐 เข้าสู่ระบบแอดมิน
+        </a>
+    </div>
+
+    <footer class="footer">
+        ULTIMATE FOOD ZONE • GOOD FOOD GOOD MOOD
+    </footer>
+
+</div>
+
+<!-- FIREBASE -->
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import { getDatabase, ref, onValue }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCinwLrAnugbxn2X60C8QbTQbHWNDXzHB7c",
+    authDomain: "restaurantqueue-80705.firebaseapp.com",
+    databaseURL: "https://restaurantqueue-80705-default-rtdb.firebaseio.com",
+    projectId: "restaurantqueue-80705",
+    storageBucket: "restaurantqueue-80705.firebasestorage.app",
+    messagingSenderId: "944772230709",
+    appId: "1:944772230709:web:8a73bee17f067c8c48cb7c"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+const queuesRef = ref(db, "queues");
+
+const shops = ["A", "B", "C", "D", "E", "F"];
+
+onValue(queuesRef, (snapshot) => {
+
+    const data = snapshot.val() || {};
+
+    shops.forEach(shop => {
+
+        let total = 0;
+        let max = 0;
+
+        Object.values(data).forEach(queue => {
+
+            if (!queue || queue.shop !== shop) return;
+
+            total++;
+
+            const number = Number(queue.queueNumber) || 0;
+
+            if (number > max) {
+                max = number;
+            }
+        });
+
+        const totalElement =
+            document.getElementById("total" + shop);
+
+        const statusElement =
+            document.getElementById("status" + shop);
+
+        if (totalElement && statusElement) {
+
+            totalElement.innerText = total + " คิว";
+
+            statusElement.innerText =
+                shop + String(max).padStart(3, "0");
+
+        }
+
+    });
+
+}, (error) => {
+
+    console.error("Firebase Error:", error);
+
+    shops.forEach(shop => {
+
+        const totalElement =
+            document.getElementById("total" + shop);
+
+        const statusElement =
+            document.getElementById("status" + shop);
+
+        if (totalElement) {
+            totalElement.innerText = "โหลดข้อมูลไม่ได้";
+        }
+
+        if (statusElement) {
+            statusElement.innerText = shop + "000";
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

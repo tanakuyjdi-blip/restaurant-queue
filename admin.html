@@ -1,0 +1,771 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ระบบแอดมิน - RestaurantQueue</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Kanit', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg,#667eea,#764ba2);
+    padding: 25px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+h1 {
+    color: white;
+}
+
+.admin-email {
+    color: white;
+    margin-top: 7px;
+    font-size: 14px;
+}
+
+button {
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+    padding: 13px;
+    font-size: 16px;
+    cursor: pointer;
+    color: white;
+    margin-top: 10px;
+    transition: .2s;
+}
+
+button:hover {
+    filter: brightness(.92);
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.logout {
+    width: auto;
+    margin: 0;
+    padding: 12px 20px;
+    background: #e74c3c;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.shop {
+    background: white;
+    border-radius: 25px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    min-width: 0;
+}
+
+.shop h2 {
+    text-align: center;
+    color: #6c5ce7;
+    margin-bottom: 15px;
+    font-size: 23px;
+}
+
+.label {
+    text-align: center;
+    color: #666;
+}
+
+.current {
+    text-align: center;
+    font-size: 55px;
+    font-weight: bold;
+    color: #764ba2;
+    margin: 10px 0 20px;
+}
+
+.next {
+    background: #27ae60;
+}
+
+.reset {
+    background: #e74c3c;
+}
+
+.queue-list {
+    margin-top: 25px;
+}
+
+.queue-list h3 {
+    margin-bottom: 10px;
+    color: #444;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 400px;
+}
+
+th, td {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background: #f3e8ff;
+    color: #6c5ce7;
+}
+
+.empty {
+    color: #777;
+    padding: 20px;
+}
+
+.total {
+    text-align: center;
+    margin-top: 15px;
+    color: #555;
+    font-weight: bold;
+}
+
+.status {
+    background: white;
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 15px;
+    text-align: center;
+    color: #27ae60;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.status-waiting {
+    color: #f39c12;
+    font-weight: bold;
+}
+
+.status-called {
+    color: #27ae60;
+    font-weight: bold;
+}
+
+.status-cancelled {
+    color: #e74c3c;
+    font-weight: bold;
+}
+
+.status-completed {
+    color: #53647f;
+    font-weight: bold;
+}
+
+@media (max-width: 700px) {
+    body {
+        padding: 15px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .logout {
+        width: 100%;
+    }
+
+    .shop {
+        padding: 20px 15px;
+    }
+
+    .current {
+        font-size: 48px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div>
+            <h1>🔐 ระบบแอดมินจัดการคิว</h1>
+            <div class="admin-email" id="adminEmail">
+                กำลังตรวจสอบบัญชี...
+            </div>
+        </div>
+
+        <button class="logout" id="logoutButton" disabled>
+            🚪 ออกจากระบบ
+        </button>
+    </div>
+
+    <div class="grid" id="shopGrid"></div>
+
+    <div class="status" id="status">
+        🟡 กำลังตรวจสอบการเข้าสู่ระบบ...
+    </div>
+
+</div>
+
+<script type="module">
+
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+    getDatabase,
+    ref,
+    onValue,
+    set,
+    update,
+    remove
+} from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+import {
+    getAuth,
+    onAuthStateChanged,
+    signOut
+} from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+
+/* =====================================
+   FIREBASE CONFIG
+===================================== */
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCinwLrAnugbxn2X60C8qTqBHWNDXzHB7c",
+    authDomain: "restaurantqueue-80705.firebaseapp.com",
+    databaseURL: "https://restaurantqueue-80705-default-rtdb.firebaseio.com",
+    projectId: "restaurantqueue-80705",
+    storageBucket: "restaurantqueue-80705.firebasestorage.app",
+    messagingSenderId: "944772230709",
+    appId: "1:944772230709:web:8a73bee17f067c8c48cb7c",
+    measurementId: "G-8NK846F8XE"
+};
+
+
+/* =====================================
+   เริ่มต้น Firebase
+===================================== */
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+const auth = getAuth(app);
+
+
+/* =====================================
+   ข้อมูลร้าน
+===================================== */
+
+const shops = [
+    { id: "A", name: "ร้านน้ำคาเฟ่", icon: "🥤" },
+    { id: "B", name: "ร้านหม่าล่า", icon: "🌶️" },
+    { id: "C", name: "ร้านอาหารตามสั่ง", icon: "🍳" },
+    { id: "D", name: "ร้านก๋วยเตี๋ยว", icon: "🍜" },
+    { id: "E", name: "ร้านข้าวมันไก่", icon: "🍗" },
+    { id: "F", name: "ร้านข้าวแกง", icon: "🍛" }
+];
+
+const shopQueues = {
+    A: [], B: [], C: [], D: [], E: [], F: []
+};
+
+let isAdminInitialized = false;
+let isLoggingOut = false;
+
+
+/* =====================================
+   สร้างหน้าร้านทั้ง 6 ร้าน
+===================================== */
+
+const shopGrid = document.getElementById("shopGrid");
+
+shops.forEach(shop => {
+
+    const card = document.createElement("div");
+    card.className = "shop";
+
+    card.innerHTML = `
+        <h2>${shop.icon} ${shop.name}</h2>
+
+        <div class="label">กำลังเรียกคิว</div>
+
+        <div class="current" id="current${shop.id}">
+            ${shop.id}000
+        </div>
+
+        <button class="next" id="next${shop.id}">
+            📢 เรียกคิวถัดไป
+        </button>
+
+        <button class="reset" id="reset${shop.id}">
+            🗑️ รีเซ็ตร้านนี้
+        </button>
+
+        <div class="queue-list">
+            <h3>📋 คิวทั้งหมด</h3>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>คิว</th>
+                            <th>ชื่อ</th>
+                            <th>คน</th>
+                            <th>สถานะ</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="queue${shop.id}">
+                        <tr>
+                            <td colspan="4" class="empty">
+                                กำลังโหลด...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="total" id="total${shop.id}">
+            ทั้งหมด 0 คิว
+        </div>
+    `;
+
+    shopGrid.appendChild(card);
+
+});
+
+
+/* =====================================
+   ตรวจสอบ Firebase Login
+===================================== */
+
+onAuthStateChanged(auth, async (user) => {
+
+    if (!user) {
+
+        document.getElementById("status").textContent =
+            "🔴 ไม่พบสถานะการเข้าสู่ระบบ กำลังกลับหน้า Login...";
+
+        window.location.replace("./admin-login.html");
+        return;
+    }
+
+    if (isAdminInitialized) return;
+
+    isAdminInitialized = true;
+
+    try {
+
+        // ตรวจสอบ token ของผู้ใช้
+        await user.getIdToken();
+
+        document.getElementById("adminEmail").textContent =
+            "👤 " + (user.email || "Admin");
+
+        document.getElementById("status").textContent =
+            "🟢 เข้าสู่ระบบแอดมินแล้ว";
+
+        document.getElementById("logoutButton").disabled = false;
+
+        // โหลดข้อมูลเพียงครั้งเดียว
+        loadQueues();
+        loadCurrent();
+
+    } catch (error) {
+
+        console.error("AUTH ERROR:", error);
+
+        document.getElementById("status").textContent =
+            "🔴 ตรวจสอบบัญชีไม่สำเร็จ: " + error.message;
+
+        isAdminInitialized = false;
+    }
+
+});
+
+
+/* =====================================
+   โหลดคิวทั้งหมด
+===================================== */
+
+function loadQueues() {
+
+    onValue(ref(db, "queues"), (snapshot) => {
+
+        const data = snapshot.val() || {};
+
+        shops.forEach(shop => {
+            shopQueues[shop.id] = [];
+        });
+
+        Object.keys(data).forEach(id => {
+
+            const customer = data[id];
+
+            if (!customer || !customer.shop) return;
+
+            const shopId = String(customer.shop).toUpperCase();
+
+            if (shopQueues[shopId]) {
+
+                shopQueues[shopId].push({
+                    id: id,
+                    ...customer
+                });
+
+            }
+
+        });
+
+        shops.forEach(shop => {
+
+            shopQueues[shop.id].sort((a, b) => {
+
+                return Number(a.queueNumber || 0) -
+                       Number(b.queueNumber || 0);
+
+            });
+
+            showQueue(shop.id, shopQueues[shop.id]);
+
+        });
+
+    }, (error) => {
+
+        console.error("QUEUE ERROR:", error);
+
+        document.getElementById("status").textContent =
+            "🔴 โหลดคิวไม่สำเร็จ: " + error.message;
+
+    });
+
+}
+
+
+/* =====================================
+   แสดงรายการคิว
+===================================== */
+
+function showQueue(shop, queue) {
+
+    const table = document.getElementById("queue" + shop);
+    const total = document.getElementById("total" + shop);
+
+    table.innerHTML = "";
+
+    if (queue.length === 0) {
+
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+
+        cell.colSpan = 4;
+        cell.className = "empty";
+        cell.textContent = "ยังไม่มีคิว";
+
+        row.appendChild(cell);
+        table.appendChild(row);
+
+        total.textContent = "ทั้งหมด 0 คิว";
+        return;
+    }
+
+    queue.forEach(customer => {
+
+        const row = document.createElement("tr");
+
+        const queueCell = document.createElement("td");
+        const nameCell = document.createElement("td");
+        const peopleCell = document.createElement("td");
+        const statusCell = document.createElement("td");
+
+        queueCell.textContent = customer.number || "-";
+        nameCell.textContent = customer.name || "-";
+        peopleCell.textContent = customer.people || 1;
+
+        const status = customer.status || "waiting";
+
+        const statusMap = {
+            waiting: ["🟡 รอคิว", "status-waiting"],
+            called: ["🟢 เรียกแล้ว", "status-called"],
+            cancelled: ["❌ ยกเลิก", "status-cancelled"],
+            completed: ["✅ เสร็จสิ้น", "status-completed"]
+        };
+
+        const statusInfo = statusMap[status];
+
+        statusCell.textContent =
+            statusInfo ? statusInfo[0] : status;
+
+        if (statusInfo) {
+            statusCell.className = statusInfo[1];
+        }
+
+        row.append(
+            queueCell,
+            nameCell,
+            peopleCell,
+            statusCell
+        );
+
+        table.appendChild(row);
+
+    });
+
+    total.textContent = "ทั้งหมด " + queue.length + " คิว";
+
+}
+
+
+/* =====================================
+   โหลดหมายเลขคิวปัจจุบัน
+===================================== */
+
+function loadCurrent() {
+
+    onValue(ref(db, "current"), (snapshot) => {
+
+        const data = snapshot.val() || {};
+
+        shops.forEach(shop => {
+
+            let value = data[shop.id];
+
+            if (value && typeof value === "object") {
+
+                value =
+                    value.number ??
+                    value.current ??
+                    value.queue ??
+                    0;
+
+            }
+
+            const number = Number(
+                String(value ?? "").replace(/\D/g, "")
+            ) || 0;
+
+            document.getElementById("current" + shop.id).textContent =
+                shop.id + String(number).padStart(3, "0");
+
+        });
+
+    }, (error) => {
+
+        console.error("CURRENT ERROR:", error);
+
+        document.getElementById("status").textContent =
+            "🔴 โหลดหมายเลขคิวไม่สำเร็จ: " + error.message;
+
+    });
+
+}
+
+
+/* =====================================
+   เรียกคิวถัดไป
+===================================== */
+
+async function nextQueue(shop) {
+
+    const queue = shopQueues[shop] || [];
+
+    const waitingQueue = queue.filter(customer => {
+        return (customer.status || "waiting") === "waiting";
+    });
+
+    if (waitingQueue.length === 0) {
+        alert("❌ ร้านนี้ไม่มีคิวรอ");
+        return;
+    }
+
+    const customer = waitingQueue[0];
+
+    const number = Number(customer.queueNumber);
+
+    if (!Number.isFinite(number)) {
+        alert("ไม่พบหมายเลขคิวที่ถูกต้อง");
+        return;
+    }
+
+    const button = document.getElementById("next" + shop);
+
+    try {
+
+        button.disabled = true;
+        button.textContent = "⏳ กำลังเรียกคิว...";
+
+        await set(ref(db, "current/" + shop), {
+            number: number,
+            queue: customer.number || "",
+            updatedAt: Date.now()
+        });
+
+        await update(ref(db, "queues/" + customer.id), {
+            status: "called",
+            calledAt: Date.now()
+        });
+
+        alert("📢 เรียกคิว " + (customer.number || number) + " แล้ว");
+
+    } catch (error) {
+
+        console.error(error);
+        alert("❌ เรียกคิวไม่สำเร็จ\n" + error.message);
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "📢 เรียกคิวถัดไป";
+
+    }
+
+}
+
+
+/* =====================================
+   รีเซ็ตร้าน
+===================================== */
+
+async function resetQueue(shop) {
+
+    const shopInfo = shops.find(item => item.id === shop);
+
+    const answer = confirm(
+        "ต้องการรีเซ็ต " + shopInfo.name +
+        " ใช่หรือไม่?\n\nคิวทั้งหมดของร้านนี้จะถูกลบ"
+    );
+
+    if (!answer) return;
+
+    const button = document.getElementById("reset" + shop);
+
+    try {
+
+        button.disabled = true;
+        button.textContent = "⏳ กำลังรีเซ็ต...";
+
+        const queue = [...(shopQueues[shop] || [])];
+
+        for (const customer of queue) {
+
+            await remove(ref(db, "queues/" + customer.id));
+
+        }
+
+        await remove(ref(db, "current/" + shop));
+
+        alert("✅ รีเซ็ตร้านเรียบร้อยแล้ว");
+
+    } catch (error) {
+
+        console.error(error);
+        alert("❌ รีเซ็ตไม่สำเร็จ\n" + error.message);
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "🗑️ รีเซ็ตร้านนี้";
+
+    }
+
+}
+
+
+/* =====================================
+   ปุ่มเรียกคิวและรีเซ็ต
+===================================== */
+
+shops.forEach(shop => {
+
+    document.getElementById("next" + shop.id)
+        .addEventListener("click", () => {
+            nextQueue(shop.id);
+        });
+
+    document.getElementById("reset" + shop.id)
+        .addEventListener("click", () => {
+            resetQueue(shop.id);
+        });
+
+});
+
+
+/* =====================================
+   Logout
+===================================== */
+
+document.getElementById("logoutButton")
+    .addEventListener("click", async () => {
+
+        if (isLoggingOut) return;
+
+        isLoggingOut = true;
+
+        const button = document.getElementById("logoutButton");
+
+        button.disabled = true;
+        button.textContent = "กำลังออกจากระบบ...";
+
+        try {
+
+            await signOut(auth);
+
+            window.location.replace("./admin-login.html");
+
+        } catch (error) {
+
+            console.error("LOGOUT ERROR:", error);
+
+            alert("ออกจากระบบไม่สำเร็จ: " + error.message);
+
+            isLoggingOut = false;
+            button.disabled = false;
+            button.textContent = "🚪 ออกจากระบบ";
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

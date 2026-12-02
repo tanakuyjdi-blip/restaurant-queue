@@ -1,0 +1,622 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ร้านข้าวแกง - ระบบจองคิว</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --cream: #fffaf0;
+    --gold: #e6aa43;
+    --orange: #fda085;
+    --yellow: #f6d365;
+    --brown: #a84316;
+    --dark: #78451f;
+}
+
+body {
+    font-family: 'Kanit', sans-serif;
+    min-height: 100vh;
+    padding: 30px 15px;
+    color: var(--dark);
+    background:
+        radial-gradient(ellipse at 50% 10%, #fff0bd 0%, transparent 35%),
+        radial-gradient(ellipse at 0% 90%, #f6d365 0%, transparent 35%),
+        linear-gradient(135deg,#f6d365,#fda085);
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 700px;
+    margin: auto;
+}
+
+/* HEADER */
+.header {
+    background: linear-gradient(135deg,#fffaf0,#fff0d4);
+    border: 2px solid #ffe4b7;
+    border-radius: 25px;
+    padding: 24px 15px;
+    text-align: center;
+    margin-bottom: 22px;
+    box-shadow: 0 12px 30px rgba(110,65,20,.18);
+}
+
+.header h1 {
+    font-size: 40px;
+    font-weight: 800;
+    color: #a84316;
+    text-shadow: 2px 3px 0 #f6d365;
+}
+
+.header p {
+    font-size: 14px;
+    color: #9b6b36;
+    letter-spacing: 4px;
+}
+
+/* FOOD STAGE */
+.food-stage {
+    position: relative;
+    height: 390px;
+    border-radius: 28px;
+    overflow: hidden;
+    margin-bottom: 25px;
+    border: 3px solid #ffe0a3;
+    background:
+        radial-gradient(ellipse at 50% 40%,#fff4d8 0%,#f6d58b 48%,#fda085 100%);
+    box-shadow: 0 18px 40px rgba(110,65,20,.22);
+}
+
+.food-stage::before {
+    content: "";
+    position: absolute;
+    width: 330px;
+    height: 330px;
+    border: 2px solid rgba(255,255,255,.6);
+    border-radius: 50%;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow:
+        0 0 30px rgba(255,255,255,.35),
+        inset 0 0 30px rgba(255,255,255,.2);
+}
+
+.stage-light {
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fffaf0;
+    filter: blur(65px);
+    opacity: .7;
+}
+
+.spark {
+    position: absolute;
+    font-size: 35px;
+    color: #e5a32b;
+    animation: sparkle 3s infinite ease-in-out;
+}
+
+.spark.one { top: 40px; left: 12%; }
+.spark.two { top: 80px; right: 12%; animation-delay: .8s; }
+.spark.three { bottom: 90px; left: 8%; animation-delay: 1.3s; }
+.spark.four { bottom: 80px; right: 10%; animation-delay: .5s; }
+
+@keyframes sparkle {
+    0%,100% {
+        transform: scale(.8) rotate(0);
+        opacity: .5;
+    }
+    50% {
+        transform: scale(1.2) rotate(25deg);
+        opacity: 1;
+    }
+}
+
+/* FOOD ITEMS */
+.food-items {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 5px;
+}
+
+.food {
+    width: 32%;
+    max-width: 205px;
+    text-align: center;
+    filter: drop-shadow(0 15px 12px rgba(120,65,10,.2));
+    animation: floating 3s ease-in-out infinite;
+}
+
+.food .emoji {
+    display: block;
+    font-size: clamp(65px, 12vw, 105px);
+}
+
+.food.left {
+    transform: translateY(35px) rotate(-9deg) scale(.82);
+    animation-delay: .4s;
+}
+
+.food.center {
+    z-index: 2;
+    transform: translateY(-5px) scale(1.12);
+}
+
+.food.right {
+    transform: translateY(35px) rotate(9deg) scale(.82);
+    animation-delay: .8s;
+}
+
+@keyframes floating {
+    0%,100% { margin-top: 0; }
+    50% { margin-top: -13px; }
+}
+
+.food-label {
+    color: #a84316;
+    font-size: 15px;
+    font-weight: 700;
+    text-shadow: 0 2px 5px rgba(255,255,255,.8);
+    margin-top: 5px;
+}
+
+.stage-caption {
+    position: absolute;
+    z-index: 3;
+    bottom: 18px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: #a84316;
+    text-shadow: 0 2px 8px rgba(255,255,255,.8);
+}
+
+.stage-caption h2 {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.stage-caption p {
+    color: #9b6b36;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+/* SIGNATURE */
+.signature {
+    text-align: center;
+    margin: 5px 0 22px;
+}
+
+.signature span {
+    display: inline-block;
+    padding: 9px 24px;
+    border-radius: 30px;
+    background: linear-gradient(135deg,#fff0bd,#f6d365);
+    color: #a84316;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    box-shadow: 0 5px 15px rgba(110,65,20,.15);
+}
+
+/* FORM */
+.card {
+    background: linear-gradient(145deg,#fffaf3,#fff0d4);
+    border: 2px solid #ffe0bd;
+    border-radius: 27px;
+    padding: 32px;
+    margin-bottom: 20px;
+    box-shadow: 0 15px 35px rgba(110,65,20,.18);
+}
+
+.card h2 {
+    text-align: center;
+    font-size: 30px;
+    color: #a84316;
+    margin-bottom: 7px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #b58a54;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    margin-bottom: 7px;
+    color: #765238;
+    font-weight: 600;
+}
+
+input {
+    width: 100%;
+    padding: 17px;
+    border: 2px solid #efd4a5;
+    border-radius: 15px;
+    font-family: 'Kanit', sans-serif;
+    font-size: 18px;
+    margin-bottom: 18px;
+    outline: none;
+    background: #fffdf9;
+    color: #604b3a;
+    transition: .25s;
+}
+
+input::placeholder {
+    color: #b4a08b;
+}
+
+input:focus {
+    border-color: #d17b27;
+    box-shadow: 0 0 0 4px rgba(209,123,39,.15);
+}
+
+/* BUTTON */
+.queue-btn {
+    width: 100%;
+    padding: 18px;
+    border: 0;
+    border-radius: 16px;
+    background: linear-gradient(135deg,#f6d365,#fda085,#e58b24);
+    color: white;
+    font-family: 'Kanit', sans-serif;
+    font-size: 23px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(180,100,20,.2);
+    transition: .25s;
+}
+
+.queue-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 13px 25px rgba(180,100,20,.3);
+}
+
+.queue-btn:disabled {
+    background: #bdb0a2;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* BACK */
+.back-button {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background: #fffaf3;
+    color: #a84316;
+    text-decoration: none;
+    font-size: 21px;
+    font-weight: 600;
+    padding: 18px;
+    border: 2px solid #efd4a5;
+    border-radius: 16px;
+    transition: .25s;
+}
+
+.back-button:hover {
+    background: #fff0d4;
+    transform: translateY(-2px);
+}
+
+.footer {
+    text-align: center;
+    color: #fffaf0;
+    font-size: 13px;
+    margin-top: 25px;
+    letter-spacing: 2px;
+}
+
+/* MOBILE */
+@media(max-width:600px) {
+    body {
+        padding: 18px 12px;
+    }
+
+    .header h1 {
+        font-size: 31px;
+    }
+
+    .food-stage {
+        height: 310px;
+    }
+
+    .food {
+        width: 34%;
+    }
+
+    .food-label {
+        font-size: 11px;
+    }
+
+    .stage-caption h2 {
+        font-size: 24px;
+    }
+
+    .card {
+        padding: 25px 18px;
+    }
+
+    .card h2 {
+        font-size: 26px;
+    }
+
+    input {
+        font-size: 16px;
+    }
+
+    .queue-btn {
+        font-size: 20px;
+    }
+
+    .back-button {
+        font-size: 19px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <header class="header">
+        <h1>🍛 ร้านข้าวแกง</h1>
+        <p>THAI CURRY RICE</p>
+    </header>
+
+    <!-- FOOD DISPLAY -->
+    <section class="food-stage">
+
+        <div class="stage-light"></div>
+
+        <div class="spark one">✦</div>
+        <div class="spark two">✧</div>
+        <div class="spark three">✦</div>
+        <div class="spark four">✧</div>
+
+        <div class="food-items">
+
+            <div class="food left">
+                <span class="emoji">🍳</span>
+                <div class="food-label">ไข่พะโล้</div>
+            </div>
+
+            <div class="food center">
+                <span class="emoji">🍛</span>
+                <div class="food-label">ข้าวราดแกง</div>
+            </div>
+
+            <div class="food right">
+                <span class="emoji">🥘</span>
+                <div class="food-label">แกงเขียวหวาน</div>
+            </div>
+
+        </div>
+
+        <div class="stage-caption">
+            <h2>THAI CURRY RICE</h2>
+            <p>FRESH FOOD • DELICIOUS EVERY DAY</p>
+        </div>
+
+    </section>
+
+    <div class="signature">
+        <span>✦ DELICIOUS CURRY RICE EVERY DAY ✦</span>
+    </div>
+
+    <!-- QUEUE FORM -->
+    <div class="card">
+
+        <h2>📝 รับบัตรคิว</h2>
+        <p class="subtitle">กรอกข้อมูลเพื่อรับคิวของคุณ</p>
+
+        <label for="name">
+            👤 ชื่อลูกค้า
+        </label>
+
+        <input
+            type="text"
+            id="name"
+            placeholder="กรอกชื่อของคุณ"
+            autocomplete="off"
+            required
+        >
+
+        <label for="phone">
+            📱 เบอร์โทรศัพท์
+        </label>
+
+        <input
+            type="tel"
+            id="phone"
+            placeholder="กรอกเบอร์โทรศัพท์ 10 หลัก"
+            maxlength="10"
+            inputmode="numeric"
+            autocomplete="tel"
+            required
+        >
+
+        <button
+            class="queue-btn"
+            id="submitBtn"
+            onclick="bookQueue()"
+        >
+            🎫 รับบัตรคิว
+        </button>
+
+    </div>
+
+    <a href="index.html" class="back-button">
+        ← กลับไปเลือกหน้าร้าน
+    </a>
+
+    <div class="footer">
+        🍛 THANK YOU FOR CHOOSING OUR THAI CURRY RICE
+    </div>
+
+</div>
+
+<!-- FIREBASE -->
+<script type="module">
+
+import {
+    initializeApp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+    getDatabase,
+    ref,
+    get,
+    push,
+    set
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCinwLrAnugbxn2X60C8QbTQbHWNDXzHB7c",
+    authDomain: "restaurantqueue-80705.firebaseapp.com",
+    databaseURL: "https://restaurantqueue-80705-default-rtdb.firebaseio.com",
+    projectId: "restaurantqueue-80705",
+    storageBucket: "restaurantqueue-80705.firebasestorage.app",
+    messagingSenderId: "944772230709",
+    appId: "1:944772230709:web:8a73bee17f067c8c48cb7c"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+/* รหัสร้านข้าวแกง */
+const SHOP = "F";
+
+const queuesRef = ref(db, "queues");
+
+window.bookQueue = async function() {
+
+    const nameInput =
+        document.getElementById("name");
+
+    const phoneInput =
+        document.getElementById("phone");
+
+    const button =
+        document.getElementById("submitBtn");
+
+    const name = nameInput.value.trim();
+    const phone = phoneInput.value.trim();
+
+    if (name === "") {
+        alert("กรุณากรอกชื่อลูกค้า");
+        nameInput.focus();
+        return;
+    }
+
+    if (!/^[0-9]{10}$/.test(phone)) {
+        alert("กรุณากรอกเบอร์โทรศัพท์ 10 หลัก");
+        phoneInput.focus();
+        return;
+    }
+
+    try {
+
+        button.disabled = true;
+        button.textContent = "⏳ กำลังรับคิว...";
+
+        // GET QUEUE DATA
+        const snapshot = await get(queuesRef);
+        const data = snapshot.val() || {};
+
+        let max = 0;
+
+        Object.values(data).forEach(queue => {
+
+            if (queue && queue.shop === SHOP) {
+
+                const number =
+                    Number(queue.queueNumber) || 0;
+
+                if (number > max) {
+                    max = number;
+                }
+            }
+        });
+
+        // GENERATE QUEUE
+        const next = max + 1;
+
+        const queueNumber =
+            "F" + String(next).padStart(3, "0");
+
+        // SAVE FIREBASE
+        const newQueueRef = push(queuesRef);
+
+        await set(newQueueRef, {
+
+            shop: SHOP,
+            queueNumber: next,
+            number: queueNumber,
+            name: name,
+            phone: phone,
+            status: "waiting",
+            createdAt: Date.now()
+
+        });
+
+        // GO TO WAITING PAGE
+        window.location.href =
+            "waiting.html?queue=" +
+            encodeURIComponent(queueNumber) +
+            "&name=" +
+            encodeURIComponent(name);
+
+    } catch(error) {
+
+        console.error(error);
+
+        alert(
+            "ไม่สามารถรับคิวได้\n\n" +
+            error.message
+        );
+
+        button.disabled = false;
+        button.textContent = "🎫 รับบัตรคิว";
+
+    }
+
+};
+
+</script>
+
+</body>
+</html>
